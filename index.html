@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thang36 - Shop Uy Tín</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; border: 2px solid #00ff41; padding: 20px; }
+        .hero { text-align: center; }
+        img { width: 100%; max-width: 400px; border: 2px solid #333; }
+        .nav { display: flex; justify-content: space-around; padding: 10px; background: #1a1a1a; }
+        .product { border: 1px solid #444; padding: 10px; margin: 10px 0; cursor: pointer; }
+        .terms { font-size: 0.8em; color: #888; margin-top: 20px; border-top: 1px solid #333; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <button>Nạp Viettel</button>
+            <button>Nạp VinaPhone</button>
+            <button>Giỏ Hàng</button>
+        </div>
+        <div class="hero">
+            <h1>Chào mừng đến với Thang36</h1>
+            <img id="mainImg" src="https://i.ibb.co/L51996S/genplay-main.jpg" alt="GENPLAY">
+            <p>Shop bán chip yếu nhất, đợi shop cập nhật thêm nhé mấy thằng em!</p>
+        </div>
+        <div id="shop">
+            <div class="product" onclick="document.getElementById('mainImg').src='https://i.ibb.co/3s8p62B/genplay-2.jpg'">
+                <h3>Code 1 ngày - 13k</h3>
+            </div>
+            <div class="product" onclick="document.getElementById('mainImg').src='https://i.ibb.co/3s8p62B/genplay-2.jpg'">
+                <h3>Code 1 tuần - 49k</h3>
+            </div>
+            <div class="product" onclick="document.getElementById('mainImg').src='https://i.ibb.co/3s8p62B/genplay-2.jpg'">
+                <h3>Code 1 tháng - 120k</h3>
+            </div>
+        </div>
+        <div class="terms">
+            <p>Điều khoản: Hello mấy thằng em, chào mừng đến với web tụi anh. Web uy tín, giá rẻ nhất hiện nay, à mà nếu không hài lòng thì t chịu. Vô server Discord nhận mã giảm giá 10% ngay!</p>
+        </div>
+    </div>
+</body>
+</html>
