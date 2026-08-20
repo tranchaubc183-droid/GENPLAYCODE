@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>THANG36 STORE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',sans-serif;background:#05050a;color:#fff;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:650px;height:650px;pointer-events:none;z-index:-2}
+body:before{top:-300px;left:-250px;background:radial-gradient(circle,rgba(115,70,255,.22),transparent 70%)}
+body:after{right:-300px;bottom:-300px;background:radial-gradient(circle,rgba(0,210,255,.15),transparent 70%)}
+
+header{position:fixed;top:0;left:0;width:100%;z-index:999;padding:16px 5%;background:rgba(5,5,10,.72);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{background:linear-gradient(90deg,#8d5cff,#00d9ff);-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:14px;transition:.3s}
+nav a:hover{color:#fff}
+.cart-button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;padding:11px 18px;border-radius:13px;cursor:pointer;transition:.3s}
+.cart-button:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+
+section{padding:100px 5%}
+.container{max-width:1400px;margin:auto}
+.hero{min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:130px 20px 80px;position:relative}
+.hero-content{max-width:1000px}
+.welcome{display:inline-block;padding:9px 18px;border-radius:50px;background:rgba(130,90,255,.1);border:1px solid rgba(140,100,255,.35);color:#bca8ff;font-size:13px;margin-bottom:25px;animation:fadeDown 1s}
+.hero h1{font-size:clamp(48px,9vw,100px);line-height:1;font-weight:800;letter-spacing:-4px;animation:fadeUp 1s}
+.gradient{background:linear-gradient(90deg,#fff,#8964ff,#00d9ff,#fff);background-size:300%;-webkit-background-clip:text;color:transparent;animation:gradient 5s linear infinite}
+.hero p{max-width:700px;margin:28px auto;color:#9292a3;line-height:1.8;font-size:16px;animation:fadeUp 1.3s}
+
+.genplay{max-width:1000px;margin:50px auto 0;padding:15px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 100px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
+.genplay-image{width:100%;border-radius:22px;overflow:hidden;background:#0c0c14}
+.genplay-image img{width:100%;height:auto;display:block;object-fit:cover}
+
+.title{text-align:center;margin-bottom:55px}
+.title small{color:#9c7cff;letter-spacing:3px}
+.title h2{font-size:clamp(32px,5vw,55px);margin-top:10px}
+
+.terms-box{max-width:950px;margin:auto;padding:35px;border-radius:25px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.term{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.term:last-child{border:none}
+.term h3{margin-bottom:8px}.term p{color:#9292a0;line-height:1.7}
+
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.menu-card{padding:30px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);transition:.4s;cursor:pointer}
+.menu-card:hover{transform:translateY(-8px);border-color:rgba(125,90,255,.5);box-shadow:0 20px 60px rgba(70,50,180,.15)}
+.menu-icon{font-size:40px;margin-bottom:20px}.menu-card h3{margin-bottom:10px}.menu-card p{color:#8f8f9e;font-size:14px;line-height:1.7}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.product{padding:18px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:.4s}
+.product:hover{transform:translateY(-10px);border-color:rgba(125,90,255,.5)}
+.product-image{height:220px;border-radius:18px;background:radial-gradient(circle,rgba(120,80,255,.28),transparent 65%),#0d0d16;display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:20px}
+.product h3{font-size:20px}.product p{color:#8e8e9d;margin-top:8px;font-size:13px;line-height:1.6}
+.price{font-size:24px;font-weight:800;margin:18px 0;background:linear-gradient(90deg,#fff,#9b7cff);-webkit-background-clip:text;color:transparent}
+.buy{width:100%;padding:13px;border:0;border-radius:13px;background:linear-gradient(90deg,#7655ff,#00cfff);color:#fff;font-weight:700;cursor:pointer;transition:.3s}
+.buy:hover{transform:scale(1.03);box-shadow:0 10px 30px rgba(80,80,255,.25)}
+
+.discord{max-width:900px;margin:auto;padding:45px;text-align:center;border-radius:30px;background:linear-gradient(135deg,rgba(88,101,242,.18),rgba(0,210,255,.05));border:1px solid rgba(120,120,255,.2)}
+.discord h2{font-size:38px}.discord p{color:#9b9baa;margin:15px auto 25px;max-width:650px;line-height:1.7}
+.discord-button{display:inline-block;padding:15px 28px;border-radius:15px;background:#5865F2;color:#fff;text-decoration:none;font-weight:700;transition:.3s}
+.discord-button:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(88,101,242,.35)}
+
+footer{padding:50px 5%;text-align:center;color:#777787;border-top:1px solid rgba(255,255,255,.07)}
+footer strong{color:#fff}
+
+.cart{position:fixed;right:-450px;top:0;width:min(430px,100%);height:100vh;z-index:2000;background:#0b0b13;border-left:1px solid rgba(255,255,255,.1);padding:30px;transition:.45s;box-shadow:-20px 0 80px rgba(0,0,0,.5)}
+.cart.open{right:0}.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.close{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.remove{background:none;border:0;color:#ff6477;cursor:pointer}.total{margin-top:25px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:22px;font-weight:800}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradient{0%{background-position:0%}100%{background-position:300%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+@media(max-width:800px){
+ nav{display:none}.hero h1{letter-spacing:-2px}
+ .genplay{margin-top:30px;padding:10px}
+ .terms-box{padding:22px}.discord{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">THANG<span>36</span></div>
+<nav>
+<a href="#home">Trang chủ</a><a href="#napthe">Nạp thẻ</a><a href="#shop">Mua hàng</a><a href="#terms">Điều khoản</a><a href="#discord">Discord</a>
+</nav>
+<button class="cart-button" onclick="openCart()">🛒 Giỏ hàng <span id="cartCount">0</span></button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="welcome">✦ CHÀO MỪNG ĐẾN VỚI THANG36</div>
+<h1>THANG<span class="gradient">36</span></h1>
+<p>Hello mấy thằng em 😎<br>Chào mừng đến với web tụi anh. Website hướng tới tiêu chí <b>uy tín • giá rẻ • nhanh chóng</b>.</p>
+
+<div class="genplay">
+<div class="genplay-image">
+<img src="genplay.webp" alt="GENPLAY Cloud Phone">
+</div>
+</div>
+</div>
+</section>
+
+<section id="terms">
+<div class="container">
+<div class="title"><small>THANG36 POLICY</small><h2>Điều khoản</h2></div>
+<div class="terms-box">
+<div class="term"><h3>👋 01 — Chào mừng</h3><p>Hello mấy thằng em, chào mừng đến với web tụi anh.</p></div>
+<div class="term"><h3>💎 02 — Uy tín</h3><p>Web được xây dựng với tiêu chí uy tín, giá hợp lý và hỗ trợ khách hàng.</p></div>
+<div class="term"><h3>💸 03 — Giá cả</h3><p>Giá sản phẩm được công khai trên website. Nếu không hài lòng về sản phẩm hoặc dịch vụ, vui lòng liên hệ shop để được hỗ trợ.</p></div>
+<div class="term"><h3>🔄 04 — Cập nhật</h3><p>Vì shop còn nhỏ nên sản phẩm có thể chưa đa dạng. Vui lòng chờ shop cập nhật thêm sản phẩm mới.</p></div>
+<div class="term"><h3>🛡️ 05 — Không scam</h3><p>Shop hướng tới các sản phẩm và mã có nguồn gốc rõ ràng. Vui lòng kiểm tra thông tin đơn hàng trước khi thanh toán.</p></div>
+</div>
+</div>
+</section>
+
+<section id="napthe">
+<div class="container">
+<div class="title"><small>TOP UP</small><h2>Nạp thẻ</h2></div>
+<div class="menu-grid">
+<div class="menu-card" onclick="napThe('Viettel')"><div class="menu-icon">📱</div><h3>Viettel</h3><p>Nạp thẻ Viettel với nhiều mệnh giá.</p></div>
+<div class="menu-card" onclick="napThe('Vinaphone')"><div class="menu-icon">📲</div><h3>Vinaphone</h3><p>Hỗ trợ nhiều mệnh giá thẻ.</p></div>
+<div class="menu-card" onclick="napThe('Mobifone')"><div class="menu-icon">📡</div><h3>Mobifone</h3><p>Chọn mệnh giá phù hợp với bạn.</p></div>
+<div class="menu-card"><div class="menu-icon">💳</div><h3>Mệnh giá</h3><p>10K • 20K • 50K • 100K • 200K • 500K</p></div>
+</div>
+</div>
+</section>
+
+<section id="shop">
+<div class="container">
+<div class="title"><small>THANG36 SHOP</small><h2>Sản phẩm</h2></div>
+<div class="products">
+<div class="product"><div class="product-image">⚡</div><h3>Code 1 Ngày</h3><p>Thời hạn sử dụng: 1 ngày</p><div class="price">13.000₫</div><button class="buy" onclick="addCart('Code 1 Ngày',13000)">🛒 Thêm vào giỏ</button></div>
+<div class="product"><div class="product-image">🔥</div><h3>Code 1 Tuần</h3><p>Thời hạn sử dụng: 7 ngày</p><div class="price">49.000₫</div><button class="buy" onclick="addCart('Code 1 Tuần',49000)">🛒 Thêm vào giỏ</button></div>
+<div class="product"><div class="product-image">💎</div><h3>Code 1 Tháng</h3><p>Thời hạn sử dụng: 30 ngày</p><div class="price">120.000₫</div><button class="buy" onclick="addCart('Code 1 Tháng',120000)">🛒 Thêm vào giỏ</button></div>
+<div class="product"><div class="product-image">🚀</div><h3>Sản phẩm mới</h3><p>Shop đang cập nhật thêm sản phẩm. Vui lòng quay lại sau.</p><div class="price">SẮP RA MẮT</div><button class="buy" onclick="comingSoon()">🔔 Chờ cập nhật</button></div>
+</div>
+</div>
+</section>
+
+<section id="discord">
+<div class="container">
+<div class="discord">
+<h2>💬 Vào Discord của shop</h2>
+<p>Tham gia server Discord để nhận thông báo, cập nhật sản phẩm và mã giảm giá <b>10%</b> dành cho thành viên.</p>
+<a href="https://discord.gg/" target="_blank" class="discord-button">🚀 VÀO DISCORD</a>
+</div>
+</div>
+</section>
+
+<footer><p>© 2026 <strong>THANG36 STORE</strong></p><br><p>Uy tín • Giá tốt • Hỗ trợ khách hàng</p></footer>
+
+<div class="cart" id="cart">
+<div class="cart-head"><h2>🛒 Giỏ hàng</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"><p style="color:#777">Chưa có sản phẩm.</p></div>
+<div class="total">Tổng: <span id="total">0₫</span></div><br>
+<button class="buy" onclick="checkout()">💳 Tiến hành đặt hàng</button>
+</div>
+
+<script>
+let cart=[];
+function formatMoney(n){return n.toLocaleString("vi-VN")+"₫"}
+function addCart(name,price){cart.push({name,price});updateCart();openCart()}
+function updateCart(){
+ const box=document.getElementById("cartItems"),count=document.getElementById("cartCount"),total=document.getElementById("total");
+ count.textContent=cart.length;
+ if(!cart.length){box.innerHTML='<p style="color:#777">Chưa có sản phẩm.</p>';total.textContent="0₫";return}
+ let sum=0;box.innerHTML="";
+ cart.forEach((item,index)=>{sum+=item.price;const div=document.createElement("div");div.className="cart-item";div.innerHTML=`<div><strong>${item.name}</strong><br><small style="color:#888">${formatMoney(item.price)}</small></div><button class="remove" onclick="removeItem(${index})">Xóa</button>`;box.appendChild(div)});
+ total.textContent=formatMoney(sum)
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){document.getElementById("cart").classList.add("open")}
+function closeCart(){document.getElementById("cart").classList.remove("open")}
+function checkout(){if(!cart.length){alert("Giỏ hàng đang trống!");return}alert("Đây là bản demo. Muốn bán hàng thật cần kết nối backend, cơ sở dữ liệu và phương thức thanh toán.")}
+function napThe(type){alert("Bạn đã chọn nạp thẻ "+type+". Phần nạp thẻ thật có thể được kết nối ở bước tiếp theo.")}
+function comingSoon(){alert("🚀 Sản phẩm đang được cập nhật!")}
+</script>
+</body>
+</html>
